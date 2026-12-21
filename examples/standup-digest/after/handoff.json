@@ -81,5 +81,18 @@
   },
   "scan_ignore": [],
   "ignore_findings": [],
-  "receipts": []
+  "receipts": [
+    {
+      "by": "Omar Haddad (example)",
+      "date": "2026-12-21",
+      "commit": "ece6abffb6c8",
+      "dirty": false,
+      "os": "linux 6.18.44-fc-v3140",
+      "runtime": "node v22.24.0",
+      "ran": true,
+      "result": "pass",
+      "needed_owner": false,
+      "notes": "Example receipt, recorded when this demo was built."
+    }
+  ]
 }

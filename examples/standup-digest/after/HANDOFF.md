@@ -8,7 +8,7 @@
 
 **Not for:** People whose work is not tracked in the Ops Jira project. The digest will come out empty.
 
-**Where it stands:** supported, team tool, not tried by a teammate yet.
+**Where it stands:** supported, team tool, tried by Omar Haddad (example) on 2026-12-21 at commit ece6abffb6c8.
 
 ## Try it
 
@@ -66,10 +66,8 @@ Use your own credentials. Do not borrow the owner's.
 
 ## Proof that someone else got it running
 
-Nobody besides the owner has recorded a run yet. If you try it, record it:
-
-```
-npx vibe-handoff receipt --by "Your Name" --run
-```
+| Who | When | Commit | Machine | Result | Needed the owner | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Omar Haddad (example) | 2026-12-21 | ece6abffb6c8 | linux 6.18.44-fc-v3140, node v22.24.0 | pass | no | Example receipt, recorded when this demo was built. |
 
 <!-- handoff:notes Anything below this line is yours and is kept when the guide is rendered again. -->
