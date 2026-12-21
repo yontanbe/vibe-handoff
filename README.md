@@ -169,7 +169,7 @@ For other agents, point them at the same file from your `AGENTS.md`.
 - `receipt --run` runs one command, the `try.command` from `handoff.json`, on your machine with your environment. It prints the command first. Read `HANDOFF.md` before you pass `--run` on a tool you do not know.
 - Secret values are never printed or written. Findings are reported as file, line and kind.
 - It writes only `handoff.json`, `HANDOFF.md` and `RECIPE.md`, in the folder you point it at, and refuses to write if one of them is a symbolic link.
-- `npx -y github:yontanbe/vibe-handoff` downloads this repo into npm's cache and runs the current main branch. To stay on a fixed version, add a tag: `github:yontanbe/vibe-handoff#v0.1.0`.
+- `npx -y github:yontanbe/vibe-handoff` downloads this repo into npm's cache and runs the current main branch. To stay on a fixed version, add a commit hash after a `#`, for example `github:yontanbe/vibe-handoff#d6ff13e`.
 
 ## Honest limits
 

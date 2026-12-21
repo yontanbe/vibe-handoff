@@ -13,7 +13,7 @@ You have a CLI for the facts and for the checks:
 npx -y github:yontanbe/vibe-handoff <command>
 ```
 
-That runs the current main branch. Where the user wants a fixed version, add a tag: `github:yontanbe/vibe-handoff#v0.1.0`. If the CLI cannot run at all, say so and stop after writing a plain HANDOFF.md by hand with the sections listed at the end. Without the CLI there is no check and no verdict, so do not report one.
+That runs the current main branch. Where the user wants a fixed version, add a commit hash after a `#`, for example `github:yontanbe/vibe-handoff#d6ff13e`. If the CLI cannot run at all, say so and stop after writing a plain HANDOFF.md by hand with the sections listed at the end. Without the CLI there is no check and no verdict, so do not report one.
 
 ## Rules that hold the whole way
 
