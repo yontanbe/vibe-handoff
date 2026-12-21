@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "name": "standup-digest",
+  "purpose": "Turns your open Jira tickets into a short standup digest and posts it to Slack.",
+  "for": "Anyone on the Ops team who writes a daily standup update from their Jira tickets.",
+  "not_for": "People whose work is not tracked in the Ops Jira project. The digest will come out empty.",
+  "reliance": "team",
+  "status": "supported",
+  "owner": {
+    "name": "Dana Levi (example)",
+    "contact": "dana@acme.example",
+    "support": "The ops-tools channel in Slack",
+    "backup": "Noa Peretz (example)",
+    "if_owner_leaves": "Noa takes it over. If nobody uses it for a quarter it gets archived."
+  },
+  "review_by": "2027-06-01",
+  "launch": {
+    "kind": "command",
+    "setup": [
+      "cp .env.example .env  # then fill in your own values"
+    ],
+    "run": "node digest.js --dry-run",
+    "url": ""
+  },
+  "try": {
+    "command": "node digest.js --sample",
+    "expect": "Standup digest for 3 tickets",
+    "fixture": "fixtures/tickets.sample.json"
+  },
+  "access": [
+    {
+      "name": "JIRA_BASE_URL",
+      "what": "The address of your Jira site, for example https://acme-team.atlassian.net",
+      "get": "Copy it from your browser when Jira is open.",
+      "scope": "Not a secret",
+      "approver": "Nobody"
+    },
+    {
+      "name": "JIRA_TOKEN",
+      "what": "Your personal Jira API token",
+      "get": "Create one in your Atlassian account settings, under Security, API tokens.",
+      "scope": "Read access to the Ops project is enough",
+      "approver": "Nobody. It is your own token."
+    },
+    {
+      "name": "SLACK_WEBHOOK_URL",
+      "what": "An incoming webhook for the channel your standup goes to",
+      "get": "Ask in the ops-tools channel for a webhook to your team channel.",
+      "scope": "One channel",
+      "approver": "The Slack workspace admin on duty"
+    }
+  ],
+  "data": {
+    "sensitivity": "internal",
+    "reads": [
+      "Your open Jira tickets: key, title and status"
+    ],
+    "writes": [
+      "Posts one message to the Slack channel behind your webhook. Nothing in Jira is changed."
+    ],
+    "services": [
+      {
+        "host": "your Jira site (JIRA_BASE_URL)",
+        "what": "Your token goes in. Ticket keys, titles and statuses come back."
+      },
+      {
+        "host": "hooks.slack.com",
+        "what": "The digest text: ticket keys, titles and statuses."
+      }
+    ],
+    "human_review": "Read the printed digest before you post. Run with --dry-run first."
+  },
+  "limits": [
+    "Only tickets assigned to you. Tickets you watch or review are left out.",
+    "Jira Cloud only. It was never tried against Jira Server."
+  ],
+  "exit": {
+    "revoke": "Delete your Jira API token in your Atlassian account settings, and remove your Slack webhook in the Slack app settings.",
+    "undo": "Delete the posted message in Slack. Nothing else is changed.",
+    "delete": "The tool stores nothing."
+  },
+  "scan_ignore": [],
+  "ignore_findings": [],
+  "receipts": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "standup-digest",
+  "version": "0.1.0",
+  "description": "Turns your open Jira tickets into a short standup digest and posts it to Slack.",
+  "type": "module",
+  "scripts": {
+    "start": "node digest.js",
+    "sample": "node digest.js --sample"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

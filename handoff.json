@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "vibe-handoff",
+  "purpose": "Drafts a handoff guide for a small AI-built internal tool and checks what still blocks a colleague from using it.",
+  "for": "Anyone who built an internal tool with an AI coding agent and wants a teammate to be able to run it without them.",
+  "not_for": "A security review, or a tool that serves customers. It checks whether a handoff is complete, not whether the tool is safe.",
+  "reliance": "personal",
+  "status": "experimental",
+  "owner": {
+    "name": "yontanbe",
+    "contact": "Open an issue on the GitHub repository",
+    "support": "GitHub issues on the repository",
+    "backup": "",
+    "if_owner_leaves": ""
+  },
+  "review_by": "2027-03-31",
+  "launch": {
+    "kind": "command",
+    "setup": [],
+    "run": "node bin/vibe-handoff.mjs --help",
+    "url": ""
+  },
+  "try": {
+    "command": "node bin/vibe-handoff.mjs scan examples/standup-digest/before",
+    "expect": "Secret looking values in files: 1",
+    "fixture": "examples/standup-digest/before"
+  },
+  "access": [],
+  "data": {
+    "sensitivity": "none",
+    "reads": [
+      "The text files in the folder you point it at",
+      "Read only facts from git: the current commit, whether there are uncommitted changes, the list of tracked files"
+    ],
+    "writes": [
+      "handoff.json, HANDOFF.md and, when asked, RECIPE.md in the folder you point it at. Nothing leaves your machine."
+    ],
+    "services": [],
+    "human_review": "Read the drafted HANDOFF.md before you share it. The draft holds only what the files show."
+  },
+  "limits": [
+    "The scan is static: env vars built at runtime, SDK defaults and credentials supplied by the machine are not seen.",
+    "Env and host detection is built for Node and Python. Other stacks get a partial scan.",
+    "Most gates rest on what the owner declares. The check cannot tell whether a declaration is true.",
+    "Outside a git repository a receipt cannot be tied to a version, so the verdict stops at ready to try."
+  ],
+  "exit": {
+    "revoke": "",
+    "undo": "Delete handoff.json, HANDOFF.md and RECIPE.md from the folder.",
+    "delete": "It stores nothing outside those files."
+  },
+  "scan_ignore": [
+    "examples/",
+    "test/"
+  ],
+  "ignore_findings": [],
+  "receipts": []
+}

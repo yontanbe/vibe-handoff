@@ -1,0 +1,31 @@
+{
+  "name": "vibe-handoff",
+  "version": "0.1.0",
+  "description": "Drafts a runnable handoff for a small AI-built internal tool and shows what the next person still needs to verify.",
+  "type": "module",
+  "bin": {
+    "vibe-handoff": "bin/vibe-handoff.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "vibe-coding",
+    "internal-tools",
+    "handoff",
+    "agent-skill",
+    "claude-code",
+    "readiness"
+  ],
+  "license": "MIT"
+}
