@@ -8,7 +8,7 @@
 
 **Not for:** People whose work is not tracked in the Ops Jira project. The digest will come out empty.
 
-**Where it stands:** supported, team tool, tried by Omar Haddad (example) on 2026-12-21 at commit ece6abffb6c8.
+**Where it stands:** supported, team tool, no run by a teammate recorded yet. Run `vibe-handoff check` for the current verdict.
 
 ## Try it
 
@@ -16,7 +16,7 @@
 2. `cp .env.example .env  # then fill in your own values`
 3. Run it: `node digest.js --dry-run`
 
-**A safe first run:**
+**A safe first run, as described by the owner:**
 
 ```
 node digest.js --sample
@@ -64,10 +64,14 @@ Use your own credentials. Do not borrow the owner's.
 - **Undo what it did:** Delete the posted message in Slack. Nothing else is changed.
 - **Delete its data:** The tool stores nothing.
 
-## Proof that someone else got it running
+## Runs recorded by other people
 
-| Who | When | Commit | Machine | Result | Needed the owner | Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-| Omar Haddad (example) | 2026-12-21 | ece6abffb6c8 | linux 6.18.44-fc-v3140, node v22.24.0 | pass | no | Example receipt, recorded when this demo was built. |
+Nobody has recorded a run yet. If you try it, record how it went, pass or fail:
+
+```
+npx -y github:yontanbe/vibe-handoff receipt --by "Your Name" --run --needed-owner no
+```
+
+Say `--needed-owner yes` if you had to ask the owner for help. That is the most useful thing a receipt can tell the next person.
 
 <!-- handoff:notes Anything below this line is yours and is kept when the guide is rendered again. -->

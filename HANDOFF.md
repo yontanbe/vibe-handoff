@@ -8,14 +8,14 @@
 
 **Not for:** A security review, or a tool that serves customers. It checks whether a handoff is complete, not whether the tool is safe.
 
-**Where it stands:** experimental, personal tool, not tried by a teammate yet.
+**Where it stands:** experimental, personal tool, no run by a teammate recorded yet. Run `vibe-handoff check` for the current verdict.
 
 ## Try it
 
 1. Get the code and open a terminal in its folder.
 2. Run it: `node bin/vibe-handoff.mjs --help`
 
-**A safe first run:**
+**A safe first run, as described by the owner:**
 
 ```
 node bin/vibe-handoff.mjs scan examples/standup-digest/before
@@ -51,16 +51,17 @@ No keys or accounts are declared for this tool.
 
 ## Stopping
 
-- **Give back access:** _Not filled in yet: how to revoke the keys or roles you requested._
 - **Undo what it did:** Delete handoff.json, HANDOFF.md and RECIPE.md from the folder.
 - **Delete its data:** It stores nothing outside those files.
 
-## Proof that someone else got it running
+## Runs recorded by other people
 
-Nobody besides the owner has recorded a run yet. If you try it, record it:
+Nobody has recorded a run yet. If you try it, record how it went, pass or fail:
 
 ```
-npx vibe-handoff receipt --by "Your Name" --run
+npx -y github:yontanbe/vibe-handoff receipt --by "Your Name" --run --needed-owner no
 ```
+
+Say `--needed-owner yes` if you had to ask the owner for help. That is the most useful thing a receipt can tell the next person.
 
 <!-- handoff:notes Anything below this line is yours and is kept when the guide is rendered again. -->

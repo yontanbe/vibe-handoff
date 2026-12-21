@@ -8,9 +8,10 @@ export const RECIPE = 'RECIPE.md';
 
 export function renderRecipe(m, scan) {
   const L = [];
-  const v = (x, label) => (isUnknown(x) ? `(fill in: ${label})` : String(x).trim());
+  const flat = (x) => String(x).replace(/\s*[\r\n]+\s*/g, ' ').replace(/<!--/g, '&lt;!--').trim();
+  const v = (x, label) => (isUnknown(x) ? `(fill in: ${label})` : flat(x));
   const data = m.data || {};
-  L.push(`# Recipe: build your own ${isUnknown(m.name) ? 'version of this tool' : m.name}`);
+  L.push(`# Recipe: build your own ${isUnknown(m.name) ? 'version of this tool' : flat(m.name)}`);
   L.push('');
   L.push('This tool was shaped around one person\'s workflow. Rather than adopt it as is, hand this page to your coding agent and get a version shaped around yours.');
   L.push('');
@@ -27,19 +28,19 @@ export function renderRecipe(m, scan) {
   L.push('## What it talks to');
   L.push('');
   const services = Array.isArray(data.services) ? data.services : [];
-  if (services.length) for (const s of services) L.push(`- ${s.host}: ${v(s.what, 'what goes there')}`);
+  if (services.length) for (const s of services.filter(Boolean)) L.push(`- ${flat(s.host || '?')}: ${v(s.what, 'what goes there')}`);
   else L.push('- Nothing outside the machine it runs on.');
   L.push('');
   L.push('## Keys you will need of your own');
   L.push('');
   const access = Array.isArray(m.access) ? m.access : [];
-  if (access.length) for (const a of access) L.push(`- ${a.name}: ${v(a.what, 'what it is')}. ${isUnknown(a.get) ? '' : `Get it: ${a.get}`}`.trim());
+  if (access.length) for (const a of access.filter(Boolean)) L.push(`- ${flat(a.name || '?')}: ${v(a.what, 'what it is')}. ${isUnknown(a.get) ? '' : `Get it: ${flat(a.get)}`}`.trim());
   else L.push('- None.');
   L.push('');
   L.push('## What the first version got wrong');
   L.push('');
   const limits = known(m.limits);
-  if (limits.length) for (const x of limits) L.push(`- ${x}`);
+  if (limits.length) for (const x of limits) L.push(`- ${flat(x)}`);
   else L.push('- (fill in: the lessons worth passing on)');
   L.push('');
   L.push('## Prompt to start from');

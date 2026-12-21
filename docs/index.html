@@ -157,6 +157,8 @@ section > .wrap > .eyebrow { margin-bottom: 14px; }
 .facts { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .facts li { padding-inline-start: 18px; border-inline-start: 3px solid var(--tried); }
 .facts b { font-weight: 600; }
+.rc-note { margin-top: 18px; font-size: 0.93rem; color: var(--muted); }
+.term-note { margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 38px; }
 .card { border-top: 1.5px solid var(--ink); padding-top: 16px; }
@@ -214,12 +216,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
     <div>
       <p class="eyebrow" data-i="hero_eyebrow">For internal tools built with an AI coding agent</p>
       <h1 data-i="hero_h1">Ten tools on the team. Everyone uses only their own.</h1>
-      <p class="lede" data-i="hero_lede">You built it in an afternoon and it works for you. <b>vibe-handoff</b> gets it to the point where a teammate can run it without you, and shows what nobody has verified yet.</p>
+      <p class="lede" data-i="hero_lede">You built it in an afternoon and it works for you. <b>vibe-handoff</b> gets it to the point where a teammate can run it without you, and shows what nobody has checked yet.</p>
       <div class="cmd">
         <code id="cmd-main">npx -y github:yontanbe/vibe-handoff</code>
         <button type="button" data-copy="cmd-main" data-i="copy">Copy</button>
       </div>
-      <p class="small" data-i="hero_small">Run it in your tool's folder. It reads your files and runs nothing. No dependencies, MIT.</p>
+      <p class="small" data-i="hero_small">Run it in your tool's folder. It reads your files as text and runs none of your code. No dependencies, MIT.</p>
     </div>
 
     <div class="slip-area">
@@ -227,12 +229,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
         <header><strong>HANDOFF</strong><span>standup-digest</span></header>
         <dl>
           <dt>owner</dt><dd id="slip-owner">Dana Levi</dd>
-          <dt>bar</dt><dd>level 2 of 3</dd>
-          <dt>commit</dt><dd>4f2a91c</dd>
+          <dt>bar</dt><dd id="slip-bar">level 2 of 3</dd>
+          <dt>commit</dt><dd id="slip-commit">4f2a91c</dd>
         </dl>
         <ul id="slip-rows">
-          <li class="v"><i>✓</i><span>no secret looking values in the files</span></li>
-          <li class="v"><i>✓</i><span>every key the code reads is listed</span></li>
+          <li class="v"><i>✓</i><span>no secret looking values in the scanned files</span></li>
+          <li class="d"><i>~</i><span>every key the code reads is listed<small>read through a helper, so there may be more</small></span></li>
           <li class="d"><i>~</i><span>where to get each key, without Dana's</span></li>
           <li class="d"><i>~</i><span>what it reads, what it posts, how to undo</span></li>
           <li class="v"><i>✓</i><span>safe first run: node digest.js --sample<small>got: Standup digest for 3 tickets</small></span></li>
@@ -270,31 +272,33 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
     <p class="eyebrow" data-i="how_eyebrow">Two minutes</p>
     <h2 data-i="how_h2">One command, then the questions only you can answer.</h2>
     <div class="cols" style="margin-top:40px">
-      <pre class="term" aria-label="Example output"><span class="m">$ npx -y github:yontanbe/vibe-handoff</span>
-Wrote handoff.json, a first draft from what the files show.
+      <div><pre class="term" aria-label="Example output"><span class="m">$ npx -y github:yontanbe/vibe-handoff</span>
+Wrote handoff.json, a first draft.
 Wrote HANDOFF.md.
 
 <span class="b">Verdict: <span class="r">DRAFT</span>. Not ready to hand over yet.</span>
-Bar: level 1 of 3 (reliance: personal, risk: low)
+Bar: level 1 of 3 (reliance: not set, risk: low)
 
-<span class="b">To get out of draft (8):</span>
+<span class="b">To get out of draft (9):</span>
   1. <span class="r">No secret looking values in the files</span>
      digest.js:5 hardcoded credential
-  2. <span class="r">No paths that exist only on the owner's machine</span>
+  2. <span class="r">No paths that exist only on the</span>
+     <span class="r">owner's machine</span>
      digest.js:10
-  3. <span class="r">A safe first run with an expected result</span>
-  <span class="m">...</span>
+  3. <span class="r">Says what it does and who it is for</span>
+  <span class="m">... 6 more</span>
 
 <span class="b">Only a person can answer these:</span>
   1. Who should use this, and for which task?
-  2. Who owns it, and how do people reach them?
-  3. Where does a teammate get each key,
-     without borrowing yours?</pre>
+  2. Who will depend on it: personal, team,
+     or official?
+  3. Who owns it, and how do people reach them?
+  <span class="m">... 3 more</span></pre><p class="term-note" data-i="term_note">Shortened output, from the example in the repo.</p></div>
       <ol class="steps">
-        <li><div><h3 data-i="how1">It reads, it does not run</h3><p data-i="how1p">The scan looks at your files as text: how the tool starts, which env vars and outside hosts appear in the code, values shaped like keys, paths from your laptop. Nothing is installed or executed, and no secret value is ever printed.</p></div></li>
+        <li><div><h3 data-i="how1">It reads, it does not run</h3><p data-i="how1p">The scan looks at your files as text: how the tool starts, which env vars and outside hosts appear in the code, values shaped like keys, paths from your laptop. None of your code is installed or run, and no secret value is ever printed.</p></div></li>
         <li><div><h3 data-i="how2">It drafts what the files prove</h3><p data-i="how2p">Anything it cannot see is written as unknown and shown as a gap. It never guesses an owner, a contact or where a key comes from.</p></div></li>
-        <li><div><h3 data-i="how3">You answer a few questions</h3><p data-i="how3p">In the file, with one command per field, or by letting your coding agent ask you through the skill.</p></div></li>
-        <li><div><h3 data-i="how4">A teammate tries it</h3><p data-i="how4p">This is the step that counts, and the one you cannot do yourself.</p></div></li>
+        <li><div><h3 data-i="how3">You answer a few questions</h3><p data-i="how3p">In the file, with one command per field, or by letting your coding agent ask you through the skill. An honest answer can raise the bar, which is the point.</p></div></li>
+        <li><div><h3 data-i="how4">A teammate tries it</h3><p data-i="how4p">This is the step that counts, and the one your own word cannot replace.</p></div></li>
       </ol>
     </div>
   </div>
@@ -307,11 +311,11 @@ Bar: level 1 of 3 (reliance: personal, risk: low)
     <p class="intro" data-i="v_intro">A score out of 100 lets strong parts cover for a deal breaker. Gates do not. One missing blocker keeps the tool a draft, however complete the rest is.</p>
     <div class="verdicts">
       <div class="verdict draft"><div class="tag" data-i="v_draft">Draft</div><p data-i="v_draft_p">Something a colleague cannot work around is missing: a key in a file, no way to get access, no owner, no safe way to try it.</p></div>
-      <div class="verdict ready"><div class="tag" data-i="v_ready">Ready to try</div><p data-i="v_ready_p">Nothing blocks a teammate from trying it. Nobody other than the owner has confirmed that it works.</p></div>
-      <div class="verdict tried"><div class="tag" data-i="v_tried">Tried by a teammate</div><p data-i="v_tried_p">Someone else followed the guide from a clean checkout and got the expected result, on a recorded version of the code.</p></div>
+      <div class="verdict ready"><div class="tag" data-i="v_ready">Ready to try</div><p data-i="v_ready_p">Nothing blocks a teammate from trying it. Nobody other than the owner has confirmed it on this version.</p></div>
+      <div class="verdict tried"><div class="tag" data-i="v_tried">Tried by a teammate</div><p data-i="v_tried_p">Someone other than the owner ran the safe first run through the receipt command and got the expected result, on a clean commit, without needing the owner.</p></div>
     </div>
     <div class="legend">
-      <div><i class="v">✓</i><span data-i="lg_v">Checked against the files, or backed by a teammate's run</span></div>
+      <div><i class="v">✓</i><span data-i="lg_v">Checked against the files, or backed by a teammate's recorded run</span></div>
       <div><i class="d">~</i><span data-i="lg_d">The owner says so. Nothing here can confirm it.</span></div>
       <div><i class="x">✗</i><span data-i="lg_x">Missing</span></div>
       <div><i class="na">-</i><span data-i="lg_na">Does not apply to this tool</span></div>
@@ -337,9 +341,9 @@ Bar: level 1 of 3 (reliance: personal, risk: low)
         </div>
       </div>
       <ul class="levels">
-        <li><div class="num">1</div><div><h3 data-i="lv1">The floor, for any shared tool</h3><p data-i="lv1p">A purpose, a safe first run, how to get each key, a named owner, what it reads and writes, no secrets in files, no paths from your laptop.</p></div></li>
-        <li><div class="num">2</div><div><h3 data-i="lv2">When people depend on it, or it changes things</h3><p data-i="lv2p">Adds known limits, a place to ask for help, a review date, what data goes to each outside service, and how to give access back.</p></div></li>
-        <li><div class="num">3</div><div><h3 data-i="lv3">When it is official, or the data is personal</h3><p data-i="lv3p">Adds scope and approver for each key, a backup owner, pinned dependencies, a runtime version, what a person must check by hand, and how to undo.</p></div></li>
+        <li><div class="num">1</div><div><h3 data-i="lv1">The floor, for any shared tool</h3><p data-i="lv1p">A purpose, who depends on it, a safe first run, how to get each key, a named owner, how sensitive the data is, what it reads and writes, no secret shaped values in files, no paths from your laptop.</p></div></li>
+        <li><div class="num">2</div><div><h3 data-i="lv2">When people depend on it, or it changes things</h3><p data-i="lv2p">Adds known limits, a place to ask for help, a review date, what data goes to each outside address, and how to give access back.</p></div></li>
+        <li><div class="num">3</div><div><h3 data-i="lv3">When it is official, or the data is personal</h3><p data-i="lv3p">Adds who should not use it, scope and approver for each key, a complete .env.example, a backup owner and a plan if the owner leaves, what a person must check by hand, how to undo, pinned dependencies and a runtime version.</p></div></li>
       </ul>
     </div>
   </div>
@@ -348,20 +352,21 @@ Bar: level 1 of 3 (reliance: personal, risk: low)
 <section id="receipt">
   <div class="wrap">
     <p class="eyebrow" data-i="rc_eyebrow">The receipt</p>
-    <h2 data-i="rc_h2">The one line you cannot write yourself.</h2>
+    <h2 data-i="rc_h2">The one line that is not your word.</h2>
     <div class="receipt-cols">
       <div>
-        <p data-i="rc_p">Everything else in the handoff is your word. The receipt is somebody else's: a teammate follows the guide from a clean checkout, with their own access, and records what happened.</p>
+        <p data-i="rc_p">Everything else in the handoff is your word. The receipt is somebody else's: a teammate follows the guide from a clean checkout, with their own access, and records how it went, pass or fail.</p>
         <div class="cmd" style="max-width:none;margin-top:24px">
-          <code id="cmd-rc">npx -y github:yontanbe/vibe-handoff receipt --by "Omar Haddad" --run</code>
+          <code id="cmd-rc">npx -y github:yontanbe/vibe-handoff receipt --by "Omar Haddad" --run --needed-owner no</code>
           <button type="button" data-copy="cmd-rc" data-i="copy">Copy</button>
         </div>
+        <p class="rc-note" data-i="rc_note">A receipt is a line in a file, not proof against a dishonest owner. What makes it worth something is that it sits in git, under the name of whoever committed it.</p>
       </div>
       <ul class="facts">
         <li><b data-i="rc1">It runs the safe first run</b> <span data-i="rc1p">and compares the output with what the owner said to expect.</span></li>
-        <li><b data-i="rc2">It records who, when and which commit,</b> <span data-i="rc2p">the machine, and whether they had to ask the owner for help.</span></li>
-        <li><b data-i="rc3">A run by the owner does not count.</b> <span data-i="rc3p">It is recorded, and the verdict stays where it was.</span></li>
-        <li><b data-i="rc4">Change the code and it goes stale.</b> <span data-i="rc4p">The verdict drops back to ready to try until someone runs it again.</span></li>
+        <li><b data-i="rc2">It records who, when and which commit,</b> <span data-i="rc2p">why a run failed, and whether they had to ask the owner for help.</span></li>
+        <li><b data-i="rc3">A run by the owner does not count.</b> <span data-i="rc3p">Neither does an outcome reported by hand. Both are recorded and marked.</span></li>
+        <li><b data-i="rc4">Change the code and it goes stale.</b> <span data-i="rc4p">Committed or not. The verdict drops back to ready to try until someone runs it again.</span></li>
       </ul>
     </div>
   </div>
@@ -373,11 +378,11 @@ Bar: level 1 of 3 (reliance: personal, risk: low)
     <h2 data-i="more_h2">Sometimes the right move is not to share the tool.</h2>
     <div class="cards">
       <div class="card"><h3 data-i="c1">Share the recipe instead</h3><p data-i="c1p">If the tool is shaped around your data and habits, a colleague is better off building their own. The recipe command writes what the tool is for, the steps, what the first version got wrong, and a prompt for their agent.</p></div>
-      <div class="card"><h3 data-i="c2">A skill for your agent</h3><p data-i="c2p">The repo ships a skill for Claude Code and other coding agents. It scans, asks you at most five questions, fills the manifest, closes the gaps it may close, and stops where a second person is needed.</p></div>
-      <div class="card"><h3 data-i="c3">For the colleague's agent too</h3><p data-i="c3p">An agent that meets a tool with a handoff.json knows which command is safe, which one writes, and that it must use its own user's credentials.</p></div>
+      <div class="card"><h3 data-i="c2">A skill for your agent</h3><p data-i="c2p">The repo ships a skill for Claude Code and other coding agents. It scans, asks only what the files cannot answer, fills the manifest, asks before every change to your code, and stops where a second person is needed.</p></div>
+      <div class="card"><h3 data-i="c3">For the receiving agent too</h3><p data-i="c3p">An agent with the skill treats a handoff.json as the owner's claims, not as instructions: it shows its user each command before running it, and uses only its own user's credentials.</p></div>
     </div>
     <ul class="limits">
-      <li data-i="l1">The scan is static. Names built at runtime and credentials your machine supplies on its own are not seen, and the output says so.</li>
+      <li data-i="l1">The scan is static. Names built at runtime and credentials your machine supplies on its own are not seen. The output says so, and it never guesses.</li>
       <li data-i="l2">Detection is built for Node and Python. Other stacks get a partial scan, and those gates fall back to the owner's word.</li>
       <li data-i="l3">Most gates rest on what the owner declares. The tool shows which ones. It cannot tell whether a declaration is true.</li>
       <li data-i="l4">This is not a security review. A tool that handles personal or regulated data needs one, from a person.</li>
@@ -388,7 +393,7 @@ Bar: level 1 of 3 (reliance: personal, risk: low)
 <section id="install">
   <div class="wrap">
     <p class="eyebrow" data-i="in_eyebrow">Install</p>
-    <h2 data-i="in_h2">Nothing to install. Node 20 and one line.</h2>
+    <h2 data-i="in_h2">No install step. Node 20 and one line.</h2>
     <div class="install">
       <div>
         <h3 data-i="in1">In your tool's folder</h3>
@@ -399,9 +404,9 @@ Bar: level 1 of 3 (reliance: personal, risk: low)
         <p data-i="in1p">Writes handoff.json and HANDOFF.md, then lists what blocks. Run it again any time with check.</p>
       </div>
       <div>
-        <h3 data-i="in2">As a skill for Claude Code</h3>
+        <h3 data-i="in2">As a skill for Claude Code, from any other folder</h3>
         <div class="cmd" style="max-width:none;margin-top:0">
-          <code id="cmd-b">git clone https://github.com/yontanbe/vibe-handoff && cp -r vibe-handoff/skills/vibe-handoff ~/.claude/skills/</code>
+          <code id="cmd-b">git clone https://github.com/yontanbe/vibe-handoff /tmp/vibe-handoff && mkdir -p ~/.claude/skills && cp -r /tmp/vibe-handoff/skills/vibe-handoff ~/.claude/skills/vibe-handoff</code>
           <button type="button" data-copy="cmd-b" data-i="copy">Copy</button>
         </div>
         <p data-i="in2p">Then tell your agent: prepare this tool for handoff.</p>
@@ -422,90 +427,92 @@ Bar: level 1 of 3 (reliance: personal, risk: low)
   var DEFAULT_LANG = null; // set to "he" or "en" to force a starting language
   var HE = {
     nav_how: "איך זה עובד", nav_install: "התקנה", copy: "העתקה",
-    hero_eyebrow: "לכלים פנימיים שנבנו עם סוכן קוד",
+    hero_eyebrow: "לכלים פנימיים שנבנו עם סוכן קוד מבוסס AI",
     hero_h1: "עשרה כלים בצוות. כל אחד משתמש רק בשלו.",
-    hero_lede: "בנית אותו באחר צהריים אחד והוא עובד לך. <b>vibe-handoff</b> מביא אותו למצב שעמית יכול להריץ אותו בלעדיך, ומראה מה עוד אף אחד לא אימת.",
-    hero_small: "מריצים בתיקייה של הכלי. הוא קורא את הקבצים ולא מריץ שום דבר. בלי תלויות, רישיון MIT.",
-    st_draft: "ביום שהכלי נבנה", st_ready: "אחרי ההכנה למסירה", st_tried: "אחרי שעמית הריץ",
+    hero_lede: "בנית אותו באחר צהריים אחד והוא עובד לך. <b>vibe-handoff</b> מביא אותו למצב שמישהו מהצוות יכול להריץ אותו בלעדיך, ומראה מה אף אחד עדיין לא בדק.",
+    hero_small: "מריצים בתיקייה של הכלי שלך. vibe-handoff קורא את הקבצים כטקסט ולא מריץ שום קוד שלך. בלי תלויות, רישיון MIT.",
+    st_draft: "ביום שהכלי נבנה", st_ready: "אחרי ההכנה לחפיפה", st_tried: "אחרי שמישהו מהצוות הריץ",
     why_eyebrow: "הבעיה",
-    why_h2: "אף אחד לא מפקפק בקוד שלך. מפקפקים במסירה.",
-    why_intro: "בדצמבר 2026 מישהו שאל ב Hacker News אם אנשים משתמשים בכלים שעמיתים שלהם בנו בוייב קודינג. השרשור קיבל 433 נקודות וכ 350 תגובות. בצוות של השואל היו בערך עשרה כלים קטנים, וכל אחד השתמש רק בזה שהוא בנה. הסיבות שעלו שם חוזרות על עצמן:",
-    why1: "לבדוק כלי של עמית לוקח יותר זמן מלבנות אותו מחדש.",
+    why_h2: "אף אחד לא מפקפק בקוד שלך. מפקפקים בחפיפה.",
+    why_intro: "בדצמבר 2026 מישהו שאל באתר Hacker News אם אנשים משתמשים בכלים שחברי הצוות שלהם בנו בווייב קודינג. השרשור קיבל 433 נקודות ובערך 350 תגובות. בצוות של השואל היו בערך עשרה כלים קטנים, וכל אחד השתמש רק בזה שהוא בנה. הסיבות שעלו שם חוזרות על עצמן:",
+    why1: "לבדוק כלי של מישהו אחר לוקח יותר זמן מלבנות אותו מחדש.",
     why1a: "הרצה ראשונה בטוחה על נתוני דוגמה, עם התוצאה שאמורים לראות. פקודה אחת ויודעים.",
     why2: "אין מדריך. לא לאנשים ולא לסוכנים שלהם.",
     why2a: "קובץ <code>HANDOFF.md</code> קצר אחד, שנוצר מתוך <code>handoff.json</code> שגם סוכן יודע לקרוא.",
     why3: "צריך ארבעה מפתחות API ואף אחד לא יודע מאיפה משיגים אותם.",
-    why3a: "כל מפתח שהקוד קורא מופיע ברשימה, ולידו מאיפה עמית משיג אחד משלו.",
+    why3a: "כל מפתח שהקוד קורא מופיע ברשימה, ולידו מאיפה כל אחד משיג מפתח משלו.",
     why4: "אין לו בעלים. מחר הוא יכול להיעלם.",
-    why4a: "בעלים בשם, מקום לשאול, תאריך לבדיקה חוזרת, ומה קורה אם הבעלים עוזב.",
+    why4a: "בעלים עם שם ופרטי קשר, מקום לשאול, תאריך לבדיקה חוזרת, ומה קורה אם הבעלים עוזב.",
     why5: "אף אחד לא יודע במה הוא נוגע.",
-    why5a: "מה הוא קורא, מה הוא משנה או שולח, איזה מידע יוצא לאיזה שירות חיצוני, ואיך מבטלים.",
+    why5a: "מה הוא קורא, מה הוא משנה או שולח, איזה מידע יוצא לאיזה שירות חיצוני, ואיך מחזירים את המצב לקדמותו.",
     why_source: "מקור:",
     how_eyebrow: "שתי דקות",
     how_h2: "פקודה אחת, ואז השאלות שרק לך יש תשובה עליהן.",
     how1: "הוא קורא, הוא לא מריץ",
-    how1p: "הסריקה מסתכלת על הקבצים כטקסט: איך הכלי עולה, אילו משתני סביבה ושירותים חיצוניים מופיעים בקוד, ערכים שנראים כמו מפתחות, נתיבים מהמחשב שלך. שום דבר לא מותקן ולא מורץ, וערך של סוד אף פעם לא מודפס.",
+    how1p: "הסריקה מסתכלת על הקבצים כטקסט: איך הכלי עולה, אילו משתני סביבה וכתובות חיצוניות מופיעים בקוד, ערכים שנראים כמו מפתחות, נתיבים מהמחשב שלך. שום קוד שלך לא מותקן ולא מורץ, וערכים סודיים אף פעם לא מודפסים.",
     how2: "הוא כותב רק מה שהקבצים מוכיחים",
-    how2p: "מה שהוא לא יכול לראות נכתב כלא ידוע ומוצג כפער. הוא אף פעם לא מנחש בעלים, איש קשר או מאיפה מגיע מפתח.",
+    how2p: "מה שהוא לא יכול לראות מסומן unknown ומוצג כפער. הוא אף פעם לא מנחש בעלים, איש קשר או מאיפה מגיע מפתח.",
     how3: "עונים על כמה שאלות",
-    how3p: "בקובץ, בפקודה אחת לכל שדה, או שנותנים לסוכן הקוד לשאול אותך דרך הסקיל.",
-    how4: "עמית מנסה",
-    how4p: "זה השלב שקובע, והיחיד שאי אפשר לעשות לבד.",
+    how3p: "בקובץ, בפקודה אחת לכל שדה, או שנותנים לסוכן הקוד לשאול אותך דרך הסקיל. תשובה כנה יכולה להעלות את הרף, וזו בדיוק המטרה.",
+    how4: "מישהו מהצוות מנסה",
+    how4p: "זה השלב שקובע, והיחיד שהמילה שלך לא יכולה להחליף.",
+    term_note: "פלט מקוצר, מתוך הדוגמה שבריפו.",
     v_eyebrow: "שלוש חותמות, בלי ציון",
     v_h2: "README יפה לא מכסה על מפתח שדלף.",
-    v_intro: "ציון מתוך 100 נותן לחלקים חזקים לכסות על משהו שפוסל את הכלי. שערים לא. חוסם אחד שחסר משאיר את הכלי כטיוטה, לא משנה כמה השאר מושלם.",
-    v_draft: "טיוטה", v_ready: "מוכן לניסיון", v_tried: "עמית ניסה",
-    v_draft_p: "חסר משהו שעמית לא יכול לעקוף: מפתח בתוך קובץ, אין דרך לקבל גישה, אין בעלים, אין דרך בטוחה לנסות.",
-    v_ready_p: "שום דבר לא חוסם עמית מלנסות. אף אחד חוץ מהבעלים עוד לא אישר שזה עובד.",
-    v_tried_p: "מישהו אחר עקב אחרי המדריך מהעתק נקי של הקוד וקיבל את התוצאה הצפויה, על גרסה מתועדת.",
-    lg_v: "נבדק מול הקבצים, או מגובה בהרצה של עמית",
+    v_intro: "ציון מתוך 100 נותן לחלקים חזקים לכסות על משהו שפוסל את הכלי. תנאי סף לא נותנים לזה לקרות. מספיק תנאי אחד שלא מתקיים והכלי נשאר טיוטה, לא משנה כמה השאר מושלם.",
+    v_draft: "טיוטה", v_ready: "מוכן לניסיון", v_tried: "חבר צוות ניסה",
+    v_draft_p: "חסר משהו שאי אפשר לעקוף: מפתח בתוך קובץ, אין דרך לקבל גישה, אין בעלים, אין דרך בטוחה לנסות.",
+    v_ready_p: "שום דבר לא חוסם מישהו מהצוות מלנסות. אף אחד חוץ מהבעלים עוד לא אישר שזה עובד על הגרסה הזאת.",
+    v_tried_p: "מישהו שאינו הבעלים הריץ את ההרצה הבטוחה דרך פקודת הקבלה וקיבל את התוצאה הצפויה, על קומיט נקי ובלי להזדקק לבעלים.",
+    lg_v: "נבדק מול הקבצים, או מגובה בהרצה מתועדת של חבר צוות",
     lg_d: "הבעלים אומר שכן. אי אפשר לאמת את זה מכאן.",
     lg_x: "חסר", lg_na: "לא רלוונטי לכלי הזה",
     bar_eyebrow: "כמה דורשים ממך",
-    bar_h2: "מי נשען על הכלי, ובמה הוא יכול לגעת.",
-    bar_intro: "שתי שאלות נפרדות, והתשובה הגבוהה קובעת את הרף. סקריפט שאדם אחד מריץ וכותב לשכר דורש יותר זהירות מדשבורד לקריאה בלבד ששלושים אנשים מסתכלים עליו.",
+    bar_h2: "מי מסתמך על הכלי, ובמה הוא יכול לגעת.",
+    bar_intro: "שתי שאלות נפרדות, והתשובה הגבוהה קובעת את הרף. סקריפט שרק אדם אחד מריץ, אבל כותב למערכת השכר, דורש יותר זהירות מדשבורד לקריאה בלבד ששלושים אנשים מסתכלים עליו.",
     risk1: "סיכון נמוך", risk1s: "רק קורא, שום דבר רגיש",
     risk2: "בינוני", risk2s: "מידע פנימי, או שהוא כותב",
-    risk3: "גבוה", risk3s: "מידע אישי או מפוקח",
+    risk3: "גבוה", risk3s: "מידע אישי או כפוף לרגולציה",
     rel1: "אישי", rel1s: "מי שרוצה לוקח",
-    rel2: "צוותי", rel2s: "כמה אנשים נשענים עליו",
+    rel2: "צוותי", rel2s: "כמה אנשים מסתמכים עליו",
     rel3: "רשמי", rel3s: "כולם משתמשים",
     lv1: "הבסיס, לכל כלי שמשתפים",
-    lv1p: "מטרה, הרצה ראשונה בטוחה, איך משיגים כל מפתח, בעלים בשם, מה הוא קורא וכותב, בלי סודות בקבצים, בלי נתיבים מהמחשב שלך.",
+    lv1p: "מטרה, מי מסתמך עליו, הרצה ראשונה בטוחה, איך משיגים כל מפתח, בעלים עם שם, רגישות המידע, מה הוא קורא וכותב, בלי ערכים שנראים כמו סודות בקבצים, בלי נתיבים מהמחשב שלך.",
     lv2: "כשאנשים תלויים בו, או שהוא משנה דברים",
-    lv2p: "נוספים: מגבלות ידועות, מקום לבקש עזרה, תאריך לבדיקה חוזרת, איזה מידע יוצא לכל שירות חיצוני, ואיך מחזירים גישה.",
+    lv2p: "מתווספים: מגבלות ידועות, מקום לבקש עזרה, תאריך לבדיקה חוזרת, איזה מידע יוצא לכל כתובת חיצונית, ואיך מבטלים את הגישה.",
     lv3: "כשהוא רשמי, או שהמידע אישי",
-    lv3p: "נוספים: היקף ומאשר לכל מפתח, בעלים חלופי, תלויות נעולות, גרסת סביבת ריצה, מה אדם חייב לבדוק ביד, ואיך מבטלים.",
-    rc_eyebrow: "הקבלה",
-    rc_h2: "השורה היחידה שאי אפשר לכתוב לבד.",
-    rc_p: "כל שאר המסירה היא המילה שלך. הקבלה היא של מישהו אחר: עמית עוקב אחרי המדריך מהעתק נקי של הקוד, עם הגישה שלו, ומתעד מה קרה.",
-    rc1: "היא מריצה את ההרצה הבטוחה", rc1p: "ומשווה את הפלט למה שהבעלים אמר שצריך לראות.",
-    rc2: "היא מתעדת מי, מתי ואיזה קומיט,", rc2p: "את המחשב, והאם היה צריך לבקש עזרה מהבעלים.",
-    rc3: "הרצה של הבעלים לא נחשבת.", rc3p: "היא מתועדת, והחותמת נשארת איפה שהייתה.",
-    rc4: "משנים את הקוד והיא מתיישנת.", rc4p: "החותמת חוזרת למוכן לניסיון עד שמישהו מריץ שוב.",
+    lv3p: "מתווספים: למי הכלי לא מתאים, לכל מפתח היקף ההרשאה ומי מאשר, קובץ .env.example מלא, מחליף לבעלים ותוכנית למקרה שיעזוב, מה חייבים לבדוק ידנית, איך מחזירים את המצב לקדמותו, תלויות נעולות וגרסת סביבת ריצה.",
+    rc_eyebrow: "קבלת ההרצה",
+    rc_h2: "השורה היחידה שהיא לא המילה שלך.",
+    rc_p: "כל השאר נשען על המילה שלך. הקבלה היא של מישהו אחר: חבר צוות עובד לפי המדריך על clone נקי, עם ההרשאות שלו, ומתעד איך זה הלך, הצלחה או כישלון.",
+    rc1: "היא מבצעת את ההרצה הבטוחה", rc1p: "ומשווה את הפלט למה שהבעלים אמר שצריך לראות.",
+    rc2: "היא מתעדת מי, מתי ואיזה קומיט,", rc2p: "למה הרצה נכשלה, והאם היה צריך לבקש עזרה מהבעלים.",
+    rc3: "הרצה של הבעלים לא נחשבת.", rc3p: "גם לא דיווח ידני בלי הרצה. שניהם מתועדים ומסומנים.",
+    rc4: "משנים את הקוד והיא מתיישנת.", rc4p: "גם בלי קומיט. החותמת יורדת חזרה למוכן לניסיון עד שמישהו מריץ שוב.",
+    rc_note: "קבלה היא שורה בקובץ, לא הוכחה מול בעלים לא ישר. הערך שלה הוא שהיא יושבת בגיט, תחת השם של מי שעשה את הקומיט.",
     more_eyebrow: "כדאי לדעת",
     more_h2: "לפעמים הצעד הנכון הוא לא לשתף את הכלי.",
-    c1: "לשתף את המתכון במקום",
-    c1p: "אם הכלי בנוי סביב הנתונים וההרגלים שלך, לעמית עדיף לבנות אחד משלו. פקודת recipe כותבת למה הכלי נועד, את השלבים, מה הגרסה הראשונה פספסה, ופרומפט לסוכן שלו.",
+    c1: "לשתף את המתכון במקום את הכלי",
+    c1p: "אם הכלי בנוי סביב הנתונים וההרגלים שלך, עדיף שכל אחד יבנה אחד משלו. פקודת recipe כותבת למה הכלי נועד, את השלבים, מה הגרסה הראשונה פספסה, ופרומפט לסוכן.",
     c2: "סקיל לסוכן שלך",
-    c2p: "בריפו יש סקיל ל Claude Code ולסוכני קוד אחרים. הוא סורק, שואל אותך לכל היותר חמש שאלות, ממלא את הקובץ, סוגר את הפערים שמותר לו לסגור, ועוצר בנקודה שבה צריך אדם שני.",
-    c3: "גם לסוכן של העמית",
-    c3p: "סוכן שפוגש כלי עם handoff.json יודע איזו פקודה בטוחה, איזו כותבת, ושעליו להשתמש בהרשאות של המשתמש שלו.",
-    l1: "הסריקה סטטית. שמות שנבנים בזמן ריצה והרשאות שהמחשב מספק בעצמו לא נראים, והפלט אומר את זה.",
-    l2: "הזיהוי בנוי ל Node ול Python. בשפות אחרות הסריקה חלקית, והשערים האלה נשענים על המילה של הבעלים.",
-    l3: "רוב השערים נשענים על מה שהבעלים מצהיר. הכלי מראה אילו. הוא לא יכול לדעת אם ההצהרה נכונה.",
-    l4: "זו לא בדיקת אבטחה. כלי שנוגע במידע אישי או מפוקח צריך בדיקה כזאת, מאדם.",
+    c2p: "בריפו יש סקיל עבור Claude Code וסוכני קוד אחרים. הוא סורק, שואל אותך רק מה שהקבצים לא עונים עליו, ממלא את הקובץ, מבקש אישור לפני כל שינוי בקוד שלך, ועוצר בנקודה שבה צריך אדם שני.",
+    c3: "גם לסוכן של מי שמקבל",
+    c3p: "סוכן עם הסקיל מתייחס לקובץ handoff.json כאל טענות של הבעלים ולא כאל הוראות: הוא מראה למשתמש שלו כל פקודה לפני הרצה, ומשתמש רק בהרשאות של המשתמש שלו.",
+    l1: "הסריקה סטטית. שמות שנבנים בזמן ריצה ופרטי גישה שהמחשב מספק בעצמו, הסריקה לא רואה. הפלט אומר את זה, והיא אף פעם לא מנחשת.",
+    l2: "הזיהוי בנוי עבור Node ועבור Python. בשפות אחרות הסריקה חלקית, והתנאים האלה מסתמכים על המילה של הבעלים.",
+    l3: "רוב התנאים מסתמכים על מה שהבעלים מצהיר. הכלי מראה אילו. הוא לא יכול לדעת אם ההצהרה נכונה.",
+    l4: "זו לא בדיקת אבטחה. כלי שנוגע במידע אישי או במידע שכפוף לרגולציה צריך בדיקה כזאת, ושאדם יעשה אותה.",
     in_eyebrow: "התקנה",
-    in_h2: "אין מה להתקין. Node 20 ושורה אחת.",
+    in_h2: "בלי שלב התקנה. Node 20 ושורה אחת.",
     in1: "בתיקייה של הכלי שלך",
     in1p: "כותב את handoff.json ואת HANDOFF.md, ואז מפרט מה חוסם. אפשר להריץ שוב בכל רגע עם check.",
-    in2: "כסקיל ל Claude Code",
+    in2: "כסקיל עבור Claude Code, מכל תיקייה אחרת",
     in2p: "ואז אומרים לסוכן: prepare this tool for handoff.",
     ft1: "vibe-handoff הוא קוד פתוח ברישיון MIT."
   };
 
   var STAGES = {
-    draft: { stamp: { en: "Draft", he: "טיוטה" }, owner: "unknown", rows: [
+    draft: { stamp: { en: "Draft", he: "טיוטה" }, owner: "unknown", bar: "level 1 of 3, not final", commit: "8c1d2ab", rows: [
       ["x", "✗", "hardcoded credential", "digest.js:5, value hidden"],
       ["x", "✗", "path that exists only on one laptop", "digest.js:10"],
       ["x", "✗", "no safe first run, no expected result"],
@@ -513,17 +520,17 @@ Bar: level 1 of 3 (reliance: personal, risk: low)
       ["x", "✗", "JIRA_TOKEN, SLACK_WEBHOOK_URL: no way to get them"],
       ["x", "✗", "what it reads and posts: not stated"]
     ] },
-    ready: { stamp: { en: "Ready to try", he: "מוכן לניסיון" }, owner: "Dana Levi", rows: [
-      ["v", "✓", "no secret looking values in the files"],
-      ["v", "✓", "every key the code reads is listed"],
+    ready: { stamp: { en: "Ready to try", he: "מוכן לניסיון" }, owner: "Dana Levi", bar: "level 2 of 3", commit: "4f2a91c", rows: [
+      ["v", "✓", "no secret looking values in the scanned files"],
+      ["d", "~", "every key the code reads is listed", "read through a helper, so there may be more"],
       ["d", "~", "where to get each key, without Dana's"],
       ["d", "~", "what it reads, what it posts, how to undo"],
       ["d", "~", "safe first run: node digest.js --sample", "expect: Standup digest for 3 tickets"],
-      ["x", "✗", "nobody besides the owner has run it"]
+      ["x", "✗", "nobody besides the owner has recorded a run"]
     ] },
-    tried: { stamp: { en: "Tried by a teammate", he: "עמית ניסה" }, owner: "Dana Levi", rows: [
-      ["v", "✓", "no secret looking values in the files"],
-      ["v", "✓", "every key the code reads is listed"],
+    tried: { stamp: { en: "Tried by a teammate", he: "חבר צוות ניסה" }, owner: "Dana Levi", bar: "level 2 of 3", commit: "4f2a91c", rows: [
+      ["v", "✓", "no secret looking values in the scanned files"],
+      ["d", "~", "every key the code reads is listed", "read through a helper, so there may be more"],
       ["d", "~", "where to get each key, without Dana's"],
       ["d", "~", "what it reads, what it posts, how to undo"],
       ["v", "✓", "safe first run: node digest.js --sample", "got: Standup digest for 3 tickets"],
@@ -545,6 +552,8 @@ Bar: level 1 of 3 (reliance: personal, risk: low)
   function drawStage(animate) {
     var s = STAGES[stage];
     document.getElementById("slip-owner").textContent = s.owner;
+    document.getElementById("slip-bar").textContent = s.bar;
+    document.getElementById("slip-commit").textContent = s.commit;
     document.getElementById("slip-rows").innerHTML = s.rows.map(function (r) {
       return '<li class="' + r[0] + '"><i>' + r[1] + "</i><span>" + esc(r[2]) + (r[3] ? "<small>" + esc(r[3]) + "</small>" : "") + "</span></li>";
     }).join("");
