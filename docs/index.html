@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vibe-handoff</title>
+<meta name="claude:search" content="Landing page for vibe-handoff, an open source command line tool and agent skill that prepares a small AI-built internal tool so a colleague can run it. It explains why teammates do not adopt each other's vibecoded tools, the three verdicts (draft, ready to try, tried by a teammate), the reliance and risk bar, and the teammate receipt. Styled like a paper handoff slip with rubber stamps, in English with a Hebrew switch.">
+<meta name="description" content="vibe-handoff drafts a runnable handoff for a small AI-built internal tool and shows what the next person still needs to verify.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a desk with one paper handoff slip on it. Ink on cool paper, three rubber stamps carry all the colour. */
+:root {
+  color-scheme: light;
+  --desk: #E6EAEF;
+  --sheet: #FBFCFD;
+  --ink: #14213D;
+  --muted: #56607A;
+  --line: #C5CCD8;
+  --link: #2443C4;
+  --draft: #C2332A;
+  --ready: #A96A12;
+  --tried: #1B7449;
+  --display: "Karantina", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "IBM Plex Sans", "IBM Plex Sans Hebrew", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --measure: 62ch;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2 { font-family: var(--display); font-weight: 700; line-height: 0.95; letter-spacing: 0.005em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(3.4rem, 9vw, 6.6rem); }
+h2 { font-size: clamp(2.5rem, 5.5vw, 4rem); }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; }
+p { margin: 0; max-width: var(--measure); }
+code, pre, .mono { font-family: var(--mono); }
+.eyebrow { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+html[lang="he"] .eyebrow { letter-spacing: 0; }
+
+/* top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+.brand { font-family: var(--mono); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; }
+.brand span { color: var(--muted); font-weight: 400; }
+.top nav { display: flex; align-items: center; gap: 18px; font-size: 0.95rem; }
+.lang { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.lang button { font: 500 0.85rem var(--body); border: 0; background: transparent; color: var(--ink); padding: 5px 13px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; padding: 36px 0 84px; }
+.hero .lede { font-size: 1.2rem; margin-top: 22px; max-width: 34ch; }
+.hero .lede b { font-weight: 600; }
+.cmd { display: flex; align-items: stretch; margin-top: 30px; max-width: 470px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--ink); color: #F2F5FA; overflow: hidden; }
+.cmd code { flex: 1; min-width: 0; padding: 13px 16px; font-size: 0.92rem; overflow-x: auto; white-space: nowrap; direction: ltr; text-align: left; }
+.cmd code::before { content: "$ "; opacity: 0.55; }
+.cmd button { font: 600 0.82rem var(--mono); border: 0; border-inline-start: 1.5px solid #3A4868; background: transparent; color: #F2F5FA; padding: 0 16px; cursor: pointer; }
+.cmd button:hover { background: #24345C; }
+.hero .small { margin-top: 12px; font-size: 0.9rem; color: var(--muted); }
+
+/* the slip */
+.slip-area { position: relative; }
+.slip {
+  position: relative; background: var(--sheet); padding: 26px 26px 30px; font-family: var(--mono); font-size: 0.86rem; line-height: 1.55;
+  direction: ltr; text-align: left;
+  -webkit-mask: radial-gradient(circle 7px at 7px 100%, transparent 98%, #000) 0 0 / 14px 100% repeat-x;
+          mask: radial-gradient(circle 7px at 7px 100%, transparent 98%, #000) 0 0 / 14px 100% repeat-x;
+}
+.slip-shadow { filter: drop-shadow(0 16px 22px rgba(20, 33, 61, 0.2)) drop-shadow(0 2px 3px rgba(20, 33, 61, 0.1)); transform: rotate(-1.2deg); }
+html[dir="rtl"] .slip-shadow { transform: rotate(1.2deg); }
+.slip header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1.5px dashed var(--line); padding-bottom: 12px; margin-bottom: 12px; }
+.slip header strong { font-size: 1.05rem; letter-spacing: 0.12em; }
+.slip header span { color: var(--muted); }
+.slip dl { margin: 0 0 12px; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; }
+.slip dt { color: var(--muted); }
+.slip dd { margin: 0; }
+.slip ul { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1.5px dashed var(--line); display: grid; gap: 5px; min-height: 13.5em; align-content: start; }
+.slip li { display: grid; grid-template-columns: 1.4em 1fr; }
+.slip li i { font-style: normal; font-weight: 600; }
+.slip li.v i { color: var(--tried); }
+.slip li.d i { color: var(--ready); }
+.slip li.x i, .slip li.x { color: var(--draft); }
+.slip li small { display: block; color: var(--muted); font-size: 0.78rem; }
+.stamp {
+  position: absolute; right: 16px; top: 58px; font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: 0.04em;
+  padding: 7px 14px 4px; border: 4px solid currentColor; border-radius: 6px; transform: rotate(9deg); opacity: 0.86; text-transform: uppercase; background: rgba(251, 252, 253, 0.6);
+  mix-blend-mode: multiply; pointer-events: none; text-align: center; max-width: 200px;
+}
+.stamp[data-s="draft"] { color: var(--draft); }
+.stamp[data-s="ready"] { color: var(--ready); }
+.stamp[data-s="tried"] { color: var(--tried); }
+.stamp.thump { animation: thump 0.32s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes thump { from { transform: rotate(9deg) scale(1.7); opacity: 0; } to { transform: rotate(9deg) scale(1); opacity: 0.86; } }
+.stages { display: flex; gap: 8px; margin-top: 26px; flex-wrap: wrap; }
+.stages button { font: 500 0.85rem var(--mono); padding: 8px 13px; border-radius: 6px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.stages button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.stages button b { font-weight: 600; opacity: 0.6; margin-inline-end: 6px; }
+
+/* sections */
+section { padding: 78px 0; border-top: 1.5px solid var(--ink); }
+section > .wrap > .eyebrow { margin-bottom: 14px; }
+.intro { margin-top: 20px; font-size: 1.12rem; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start; }
+
+.why { margin-top: 40px; border-top: 1.5px solid var(--ink); }
+.why .row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.why .n { font-family: var(--display); font-size: 2.2rem; line-height: 0.8; color: var(--muted); }
+.why .said { font-weight: 500; }
+.why .ans { color: var(--muted); }
+.why .ans code { color: var(--ink); font-size: 0.88em; background: #DDE3EC; padding: 1px 6px; border-radius: 4px; }
+.source { margin-top: 18px; font-size: 0.9rem; color: var(--muted); }
+
+.term { background: var(--ink); color: #DCE3F0; border-radius: 8px; padding: 22px 24px; font-family: var(--mono); font-size: 0.84rem; line-height: 1.6; overflow-x: auto; direction: ltr; text-align: left; margin: 0; white-space: pre; }
+.term .r { color: #FF8A7E; } .term .g { color: #7BD9A7; } .term .y { color: #F3C56B; } .term .b { color: #fff; font-weight: 600; } .term .m { color: #8B97B3; }
+
+.steps { counter-reset: s; display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; gap: 6px; }
+.steps li::before { content: counter(s); font-family: var(--display); font-size: 2.6rem; line-height: 0.85; }
+.steps p { color: var(--muted); }
+
+.verdicts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 40px; }
+.verdict { background: var(--sheet); padding: 26px 24px 28px; border-top: 6px solid currentColor; }
+.verdict .tag { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1; border: 3px solid currentColor; border-radius: 5px; padding: 6px 11px 3px; transform: rotate(-3deg); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.03em; }
+.verdict p { color: var(--ink); font-size: 0.98rem; }
+.verdict.draft { color: var(--draft); } .verdict.ready { color: var(--ready); } .verdict.tried { color: var(--tried); }
+.legend { margin-top: 34px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; font-size: 0.93rem; }
+.legend div { display: grid; grid-template-columns: 1.6rem 1fr; }
+.legend i { font: 600 1.05rem var(--mono); font-style: normal; }
+.legend .v { color: var(--tried); } .legend .d { color: var(--ready); } .legend .x { color: var(--draft); } .legend .na { color: var(--muted); }
+.legend span { color: var(--ink); }
+
+.bar-grid { display: grid; grid-template-columns: minmax(7.5rem, auto) repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 0.88rem; }
+.bar-grid .h { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); padding: 6px 4px; align-self: end; }
+.bar-grid .h b { display: block; color: var(--ink); font: 600 0.92rem var(--body); }
+.bar-grid .side { align-self: center; }
+.bar-grid .c { background: var(--sheet); aspect-ratio: 1.5; display: grid; place-items: center; font-family: var(--display); font-size: 2.8rem; line-height: 1; border: 1.5px solid transparent; }
+.bar-grid .c.l2 { background: #D9DFEA; }
+.bar-grid .c.l3 { background: var(--ink); color: var(--sheet); }
+.axis { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+.levels { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.levels li { display: grid; grid-template-columns: 3rem 1fr; gap: 6px; }
+.levels .num { font-family: var(--display); font-size: 2.6rem; line-height: 0.85; }
+.levels p { color: var(--muted); font-size: 0.98rem; }
+
+.receipt-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 36px; }
+.facts { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.facts li { padding-inline-start: 18px; border-inline-start: 3px solid var(--tried); }
+.facts b { font-weight: 600; }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 38px; }
+.card { border-top: 1.5px solid var(--ink); padding-top: 16px; }
+.card p { color: var(--muted); font-size: 0.98rem; }
+.limits { margin: 34px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 44px; }
+.limits li { padding-inline-start: 22px; position: relative; color: var(--ink); font-size: 0.98rem; }
+.limits li::before { content: "~"; position: absolute; inset-inline-start: 0; font: 600 1.05rem var(--mono); color: var(--ready); }
+
+.install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+.install h3 { margin-bottom: 12px; }
+.install p { margin-top: 12px; color: var(--muted); font-size: 0.95rem; }
+
+footer { border-top: 1.5px solid var(--ink); padding: 30px 0 60px; font-size: 0.9rem; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+@media (max-width: 880px) {
+  .hero, .cols, .receipt-cols, .install { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 44px; padding-bottom: 64px; }
+  .verdicts, .cards { grid-template-columns: minmax(0, 1fr); }
+  .legend, .limits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .why .row { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .why .ans { grid-column: 2; }
+  section { padding: 58px 0; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .top nav a { display: none; }
+  .legend, .limits { grid-template-columns: minmax(0, 1fr); }
+  .slip { padding: 20px 18px 26px; font-size: 0.78rem; }
+  .stamp { font-size: 1.6rem; top: 54px; max-width: 160px; }
+  .bar-grid { grid-template-columns: minmax(5.2rem, auto) repeat(3, minmax(0, 1fr)); font-size: 0.8rem; }
+  .bar-grid .c { font-size: 2.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .stamp.thump { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">vibe-handoff <span>0.1.0</span></div>
+    <nav>
+      <a href="#how" data-i="nav_how">How it works</a>
+      <a href="#install" data-i="nav_install">Install</a>
+      <a href="https://github.com/yontanbe/vibe-handoff">GitHub</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-he" aria-pressed="false">עב</button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow" data-i="hero_eyebrow">For internal tools built with an AI coding agent</p>
+      <h1 data-i="hero_h1">Ten tools on the team. Everyone uses only their own.</h1>
+      <p class="lede" data-i="hero_lede">You built it in an afternoon and it works for you. <b>vibe-handoff</b> gets it to the point where a teammate can run it without you, and shows what nobody has verified yet.</p>
+      <div class="cmd">
+        <code id="cmd-main">npx -y github:yontanbe/vibe-handoff</code>
+        <button type="button" data-copy="cmd-main" data-i="copy">Copy</button>
+      </div>
+      <p class="small" data-i="hero_small">Run it in your tool's folder. It reads your files and runs nothing. No dependencies, MIT.</p>
+    </div>
+
+    <div class="slip-area">
+      <div class="slip-shadow"><div class="slip" id="slip" aria-live="polite">
+        <header><strong>HANDOFF</strong><span>standup-digest</span></header>
+        <dl>
+          <dt>owner</dt><dd id="slip-owner">Dana Levi</dd>
+          <dt>bar</dt><dd>level 2 of 3</dd>
+          <dt>commit</dt><dd>4f2a91c</dd>
+        </dl>
+        <ul id="slip-rows">
+          <li class="v"><i>✓</i><span>no secret looking values in the files</span></li>
+          <li class="v"><i>✓</i><span>every key the code reads is listed</span></li>
+          <li class="d"><i>~</i><span>where to get each key, without Dana's</span></li>
+          <li class="d"><i>~</i><span>what it reads, what it posts, how to undo</span></li>
+          <li class="v"><i>✓</i><span>safe first run: node digest.js --sample<small>got: Standup digest for 3 tickets</small></span></li>
+          <li class="v"><i>✓</i><span>Omar Haddad ran it, 2026-12-21<small>needed the owner: no</small></span></li>
+        </ul>
+        <div class="stamp" id="stamp" data-s="tried">Tried by a teammate</div>
+      </div></div>
+      <div class="stages" role="group" aria-label="Handoff stage">
+        <button type="button" data-stage="draft" aria-pressed="false"><b>1</b><span data-i="st_draft">The afternoon it was built</span></button>
+        <button type="button" data-stage="ready" aria-pressed="false"><b>2</b><span data-i="st_ready">After the handoff</span></button>
+        <button type="button" data-stage="tried" aria-pressed="true"><b>3</b><span data-i="st_tried">After a teammate ran it</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <p class="eyebrow" data-i="why_eyebrow">The problem</p>
+    <h2 data-i="why_h2">Nobody doubts your code. They doubt the handoff.</h2>
+    <p class="intro" data-i="why_intro">In December 2026 someone asked Hacker News whether people use their co-workers' vibecoded tools. The thread drew 433 points and about 350 comments. The asker's team had around ten small tools, and each person used only the one they built. The reasons people gave repeat:</p>
+    <div class="why">
+      <div class="row"><div class="n">1</div><div class="said" data-i="why1">Checking a colleague's tool takes longer than rebuilding it.</div><div class="ans" data-i="why1a">A safe first run on sample data, with the result you should see. One command and you know.</div></div>
+      <div class="row"><div class="n">2</div><div class="said" data-i="why2">There is no guide. Not for people, not for their agents.</div><div class="ans" data-i="why2a">One short <code>HANDOFF.md</code>, rendered from one <code>handoff.json</code> that an agent can read too.</div></div>
+      <div class="row"><div class="n">3</div><div class="said" data-i="why3">It needs four API keys and nobody knows where to get them.</div><div class="ans" data-i="why3a">Every key the code reads is listed, each with where a teammate gets their own.</div></div>
+      <div class="row"><div class="n">4</div><div class="said" data-i="why4">Nobody owns it. It may be gone tomorrow.</div><div class="ans" data-i="why4a">A named owner, a place to ask, a review date, and what happens if the owner leaves.</div></div>
+      <div class="row"><div class="n">5</div><div class="said" data-i="why5">Nobody knows what it touches.</div><div class="ans" data-i="why5a">What it reads, what it changes or sends, which outside services get what data, and how to undo it.</div></div>
+    </div>
+    <p class="source"><span data-i="why_source">Source:</span> <a href="https://news.ycombinator.com/item?id=50908326">Ask HN: Are you using your co-workers vibecoded tools?</a></p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow" data-i="how_eyebrow">Two minutes</p>
+    <h2 data-i="how_h2">One command, then the questions only you can answer.</h2>
+    <div class="cols" style="margin-top:40px">
+      <pre class="term" aria-label="Example output"><span class="m">$ npx -y github:yontanbe/vibe-handoff</span>
+Wrote handoff.json, a first draft from what the files show.
+Wrote HANDOFF.md.
+
+<span class="b">Verdict: <span class="r">DRAFT</span>. Not ready to hand over yet.</span>
+Bar: level 1 of 3 (reliance: personal, risk: low)
+
+<span class="b">To get out of draft (8):</span>
+  1. <span class="r">No secret looking values in the files</span>
+     digest.js:5 hardcoded credential
+  2. <span class="r">No paths that exist only on the owner's machine</span>
+     digest.js:10
+  3. <span class="r">A safe first run with an expected result</span>
+  <span class="m">...</span>
+
+<span class="b">Only a person can answer these:</span>
+  1. Who should use this, and for which task?
+  2. Who owns it, and how do people reach them?
+  3. Where does a teammate get each key,
+     without borrowing yours?</pre>
+      <ol class="steps">
+        <li><div><h3 data-i="how1">It reads, it does not run</h3><p data-i="how1p">The scan looks at your files as text: how the tool starts, which env vars and outside hosts appear in the code, values shaped like keys, paths from your laptop. Nothing is installed or executed, and no secret value is ever printed.</p></div></li>
+        <li><div><h3 data-i="how2">It drafts what the files prove</h3><p data-i="how2p">Anything it cannot see is written as unknown and shown as a gap. It never guesses an owner, a contact or where a key comes from.</p></div></li>
+        <li><div><h3 data-i="how3">You answer a few questions</h3><p data-i="how3p">In the file, with one command per field, or by letting your coding agent ask you through the skill.</p></div></li>
+        <li><div><h3 data-i="how4">A teammate tries it</h3><p data-i="how4p">This is the step that counts, and the one you cannot do yourself.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="verdicts">
+  <div class="wrap">
+    <p class="eyebrow" data-i="v_eyebrow">Three verdicts, no score</p>
+    <h2 data-i="v_h2">A good README cannot buy back a leaked key.</h2>
+    <p class="intro" data-i="v_intro">A score out of 100 lets strong parts cover for a deal breaker. Gates do not. One missing blocker keeps the tool a draft, however complete the rest is.</p>
+    <div class="verdicts">
+      <div class="verdict draft"><div class="tag" data-i="v_draft">Draft</div><p data-i="v_draft_p">Something a colleague cannot work around is missing: a key in a file, no way to get access, no owner, no safe way to try it.</p></div>
+      <div class="verdict ready"><div class="tag" data-i="v_ready">Ready to try</div><p data-i="v_ready_p">Nothing blocks a teammate from trying it. Nobody other than the owner has confirmed that it works.</p></div>
+      <div class="verdict tried"><div class="tag" data-i="v_tried">Tried by a teammate</div><p data-i="v_tried_p">Someone else followed the guide from a clean checkout and got the expected result, on a recorded version of the code.</p></div>
+    </div>
+    <div class="legend">
+      <div><i class="v">✓</i><span data-i="lg_v">Checked against the files, or backed by a teammate's run</span></div>
+      <div><i class="d">~</i><span data-i="lg_d">The owner says so. Nothing here can confirm it.</span></div>
+      <div><i class="x">✗</i><span data-i="lg_x">Missing</span></div>
+      <div><i class="na">-</i><span data-i="lg_na">Does not apply to this tool</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="bar">
+  <div class="wrap">
+    <p class="eyebrow" data-i="bar_eyebrow">How much is asked of you</p>
+    <h2 data-i="bar_h2">Who relies on it, and what it can touch.</h2>
+    <p class="intro" data-i="bar_intro">Two separate questions, and the higher answer sets the bar. A script one person runs that writes to payroll needs more care than a read only dashboard thirty people look at.</p>
+    <div class="cols" style="margin-top:40px">
+      <div>
+        <div class="bar-grid">
+          <div></div>
+          <div class="h"><b data-i="risk1">Low risk</b><span data-i="risk1s">reads, nothing sensitive</span></div>
+          <div class="h"><b data-i="risk2">Medium</b><span data-i="risk2s">internal data, or it writes</span></div>
+          <div class="h"><b data-i="risk3">High</b><span data-i="risk3s">personal or regulated data</span></div>
+          <div class="h side"><b data-i="rel1">Personal</b><span data-i="rel1s">take it if you want</span></div><div class="c">1</div><div class="c l2">2</div><div class="c l3">3</div>
+          <div class="h side"><b data-i="rel2">Team</b><span data-i="rel2s">a few people rely on it</span></div><div class="c l2">2</div><div class="c l2">2</div><div class="c l3">3</div>
+          <div class="h side"><b data-i="rel3">Official</b><span data-i="rel3s">everyone uses it</span></div><div class="c l3">3</div><div class="c l3">3</div><div class="c l3">3</div>
+        </div>
+      </div>
+      <ul class="levels">
+        <li><div class="num">1</div><div><h3 data-i="lv1">The floor, for any shared tool</h3><p data-i="lv1p">A purpose, a safe first run, how to get each key, a named owner, what it reads and writes, no secrets in files, no paths from your laptop.</p></div></li>
+        <li><div class="num">2</div><div><h3 data-i="lv2">When people depend on it, or it changes things</h3><p data-i="lv2p">Adds known limits, a place to ask for help, a review date, what data goes to each outside service, and how to give access back.</p></div></li>
+        <li><div class="num">3</div><div><h3 data-i="lv3">When it is official, or the data is personal</h3><p data-i="lv3p">Adds scope and approver for each key, a backup owner, pinned dependencies, a runtime version, what a person must check by hand, and how to undo.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="receipt">
+  <div class="wrap">
+    <p class="eyebrow" data-i="rc_eyebrow">The receipt</p>
+    <h2 data-i="rc_h2">The one line you cannot write yourself.</h2>
+    <div class="receipt-cols">
+      <div>
+        <p data-i="rc_p">Everything else in the handoff is your word. The receipt is somebody else's: a teammate follows the guide from a clean checkout, with their own access, and records what happened.</p>
+        <div class="cmd" style="max-width:none;margin-top:24px">
+          <code id="cmd-rc">npx -y github:yontanbe/vibe-handoff receipt --by "Omar Haddad" --run</code>
+          <button type="button" data-copy="cmd-rc" data-i="copy">Copy</button>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b data-i="rc1">It runs the safe first run</b> <span data-i="rc1p">and compares the output with what the owner said to expect.</span></li>
+        <li><b data-i="rc2">It records who, when and which commit,</b> <span data-i="rc2p">the machine, and whether they had to ask the owner for help.</span></li>
+        <li><b data-i="rc3">A run by the owner does not count.</b> <span data-i="rc3p">It is recorded, and the verdict stays where it was.</span></li>
+        <li><b data-i="rc4">Change the code and it goes stale.</b> <span data-i="rc4p">The verdict drops back to ready to try until someone runs it again.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <p class="eyebrow" data-i="more_eyebrow">Worth knowing</p>
+    <h2 data-i="more_h2">Sometimes the right move is not to share the tool.</h2>
+    <div class="cards">
+      <div class="card"><h3 data-i="c1">Share the recipe instead</h3><p data-i="c1p">If the tool is shaped around your data and habits, a colleague is better off building their own. The recipe command writes what the tool is for, the steps, what the first version got wrong, and a prompt for their agent.</p></div>
+      <div class="card"><h3 data-i="c2">A skill for your agent</h3><p data-i="c2p">The repo ships a skill for Claude Code and other coding agents. It scans, asks you at most five questions, fills the manifest, closes the gaps it may close, and stops where a second person is needed.</p></div>
+      <div class="card"><h3 data-i="c3">For the colleague's agent too</h3><p data-i="c3p">An agent that meets a tool with a handoff.json knows which command is safe, which one writes, and that it must use its own user's credentials.</p></div>
+    </div>
+    <ul class="limits">
+      <li data-i="l1">The scan is static. Names built at runtime and credentials your machine supplies on its own are not seen, and the output says so.</li>
+      <li data-i="l2">Detection is built for Node and Python. Other stacks get a partial scan, and those gates fall back to the owner's word.</li>
+      <li data-i="l3">Most gates rest on what the owner declares. The tool shows which ones. It cannot tell whether a declaration is true.</li>
+      <li data-i="l4">This is not a security review. A tool that handles personal or regulated data needs one, from a person.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="eyebrow" data-i="in_eyebrow">Install</p>
+    <h2 data-i="in_h2">Nothing to install. Node 20 and one line.</h2>
+    <div class="install">
+      <div>
+        <h3 data-i="in1">In your tool's folder</h3>
+        <div class="cmd" style="max-width:none;margin-top:0">
+          <code id="cmd-a">npx -y github:yontanbe/vibe-handoff</code>
+          <button type="button" data-copy="cmd-a" data-i="copy">Copy</button>
+        </div>
+        <p data-i="in1p">Writes handoff.json and HANDOFF.md, then lists what blocks. Run it again any time with check.</p>
+      </div>
+      <div>
+        <h3 data-i="in2">As a skill for Claude Code</h3>
+        <div class="cmd" style="max-width:none;margin-top:0">
+          <code id="cmd-b">git clone https://github.com/yontanbe/vibe-handoff && cp -r vibe-handoff/skills/vibe-handoff ~/.claude/skills/</code>
+          <button type="button" data-copy="cmd-b" data-i="copy">Copy</button>
+        </div>
+        <p data-i="in2p">Then tell your agent: prepare this tool for handoff.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-i="ft1">vibe-handoff is open source under the MIT license.</span>
+    <span><a href="https://github.com/yontanbe/vibe-handoff">github.com/yontanbe/vibe-handoff</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var DEFAULT_LANG = null; // set to "he" or "en" to force a starting language
+  var HE = {
+    nav_how: "איך זה עובד", nav_install: "התקנה", copy: "העתקה",
+    hero_eyebrow: "לכלים פנימיים שנבנו עם סוכן קוד",
+    hero_h1: "עשרה כלים בצוות. כל אחד משתמש רק בשלו.",
+    hero_lede: "בנית אותו באחר צהריים אחד והוא עובד לך. <b>vibe-handoff</b> מביא אותו למצב שעמית יכול להריץ אותו בלעדיך, ומראה מה עוד אף אחד לא אימת.",
+    hero_small: "מריצים בתיקייה של הכלי. הוא קורא את הקבצים ולא מריץ שום דבר. בלי תלויות, רישיון MIT.",
+    st_draft: "ביום שהכלי נבנה", st_ready: "אחרי ההכנה למסירה", st_tried: "אחרי שעמית הריץ",
+    why_eyebrow: "הבעיה",
+    why_h2: "אף אחד לא מפקפק בקוד שלך. מפקפקים במסירה.",
+    why_intro: "בדצמבר 2026 מישהו שאל ב Hacker News אם אנשים משתמשים בכלים שעמיתים שלהם בנו בוייב קודינג. השרשור קיבל 433 נקודות וכ 350 תגובות. בצוות של השואל היו בערך עשרה כלים קטנים, וכל אחד השתמש רק בזה שהוא בנה. הסיבות שעלו שם חוזרות על עצמן:",
+    why1: "לבדוק כלי של עמית לוקח יותר זמן מלבנות אותו מחדש.",
+    why1a: "הרצה ראשונה בטוחה על נתוני דוגמה, עם התוצאה שאמורים לראות. פקודה אחת ויודעים.",
+    why2: "אין מדריך. לא לאנשים ולא לסוכנים שלהם.",
+    why2a: "קובץ <code>HANDOFF.md</code> קצר אחד, שנוצר מתוך <code>handoff.json</code> שגם סוכן יודע לקרוא.",
+    why3: "צריך ארבעה מפתחות API ואף אחד לא יודע מאיפה משיגים אותם.",
+    why3a: "כל מפתח שהקוד קורא מופיע ברשימה, ולידו מאיפה עמית משיג אחד משלו.",
+    why4: "אין לו בעלים. מחר הוא יכול להיעלם.",
+    why4a: "בעלים בשם, מקום לשאול, תאריך לבדיקה חוזרת, ומה קורה אם הבעלים עוזב.",
+    why5: "אף אחד לא יודע במה הוא נוגע.",
+    why5a: "מה הוא קורא, מה הוא משנה או שולח, איזה מידע יוצא לאיזה שירות חיצוני, ואיך מבטלים.",
+    why_source: "מקור:",
+    how_eyebrow: "שתי דקות",
+    how_h2: "פקודה אחת, ואז השאלות שרק לך יש תשובה עליהן.",
+    how1: "הוא קורא, הוא לא מריץ",
+    how1p: "הסריקה מסתכלת על הקבצים כטקסט: איך הכלי עולה, אילו משתני סביבה ושירותים חיצוניים מופיעים בקוד, ערכים שנראים כמו מפתחות, נתיבים מהמחשב שלך. שום דבר לא מותקן ולא מורץ, וערך של סוד אף פעם לא מודפס.",
+    how2: "הוא כותב רק מה שהקבצים מוכיחים",
+    how2p: "מה שהוא לא יכול לראות נכתב כלא ידוע ומוצג כפער. הוא אף פעם לא מנחש בעלים, איש קשר או מאיפה מגיע מפתח.",
+    how3: "עונים על כמה שאלות",
+    how3p: "בקובץ, בפקודה אחת לכל שדה, או שנותנים לסוכן הקוד לשאול אותך דרך הסקיל.",
+    how4: "עמית מנסה",
+    how4p: "זה השלב שקובע, והיחיד שאי אפשר לעשות לבד.",
+    v_eyebrow: "שלוש חותמות, בלי ציון",
+    v_h2: "README יפה לא מכסה על מפתח שדלף.",
+    v_intro: "ציון מתוך 100 נותן לחלקים חזקים לכסות על משהו שפוסל את הכלי. שערים לא. חוסם אחד שחסר משאיר את הכלי כטיוטה, לא משנה כמה השאר מושלם.",
+    v_draft: "טיוטה", v_ready: "מוכן לניסיון", v_tried: "עמית ניסה",
+    v_draft_p: "חסר משהו שעמית לא יכול לעקוף: מפתח בתוך קובץ, אין דרך לקבל גישה, אין בעלים, אין דרך בטוחה לנסות.",
+    v_ready_p: "שום דבר לא חוסם עמית מלנסות. אף אחד חוץ מהבעלים עוד לא אישר שזה עובד.",
+    v_tried_p: "מישהו אחר עקב אחרי המדריך מהעתק נקי של הקוד וקיבל את התוצאה הצפויה, על גרסה מתועדת.",
+    lg_v: "נבדק מול הקבצים, או מגובה בהרצה של עמית",
+    lg_d: "הבעלים אומר שכן. אי אפשר לאמת את זה מכאן.",
+    lg_x: "חסר", lg_na: "לא רלוונטי לכלי הזה",
+    bar_eyebrow: "כמה דורשים ממך",
+    bar_h2: "מי נשען על הכלי, ובמה הוא יכול לגעת.",
+    bar_intro: "שתי שאלות נפרדות, והתשובה הגבוהה קובעת את הרף. סקריפט שאדם אחד מריץ וכותב לשכר דורש יותר זהירות מדשבורד לקריאה בלבד ששלושים אנשים מסתכלים עליו.",
+    risk1: "סיכון נמוך", risk1s: "רק קורא, שום דבר רגיש",
+    risk2: "בינוני", risk2s: "מידע פנימי, או שהוא כותב",
+    risk3: "גבוה", risk3s: "מידע אישי או מפוקח",
+    rel1: "אישי", rel1s: "מי שרוצה לוקח",
+    rel2: "צוותי", rel2s: "כמה אנשים נשענים עליו",
+    rel3: "רשמי", rel3s: "כולם משתמשים",
+    lv1: "הבסיס, לכל כלי שמשתפים",
+    lv1p: "מטרה, הרצה ראשונה בטוחה, איך משיגים כל מפתח, בעלים בשם, מה הוא קורא וכותב, בלי סודות בקבצים, בלי נתיבים מהמחשב שלך.",
+    lv2: "כשאנשים תלויים בו, או שהוא משנה דברים",
+    lv2p: "נוספים: מגבלות ידועות, מקום לבקש עזרה, תאריך לבדיקה חוזרת, איזה מידע יוצא לכל שירות חיצוני, ואיך מחזירים גישה.",
+    lv3: "כשהוא רשמי, או שהמידע אישי",
+    lv3p: "נוספים: היקף ומאשר לכל מפתח, בעלים חלופי, תלויות נעולות, גרסת סביבת ריצה, מה אדם חייב לבדוק ביד, ואיך מבטלים.",
+    rc_eyebrow: "הקבלה",
+    rc_h2: "השורה היחידה שאי אפשר לכתוב לבד.",
+    rc_p: "כל שאר המסירה היא המילה שלך. הקבלה היא של מישהו אחר: עמית עוקב אחרי המדריך מהעתק נקי של הקוד, עם הגישה שלו, ומתעד מה קרה.",
+    rc1: "היא מריצה את ההרצה הבטוחה", rc1p: "ומשווה את הפלט למה שהבעלים אמר שצריך לראות.",
+    rc2: "היא מתעדת מי, מתי ואיזה קומיט,", rc2p: "את המחשב, והאם היה צריך לבקש עזרה מהבעלים.",
+    rc3: "הרצה של הבעלים לא נחשבת.", rc3p: "היא מתועדת, והחותמת נשארת איפה שהייתה.",
+    rc4: "משנים את הקוד והיא מתיישנת.", rc4p: "החותמת חוזרת למוכן לניסיון עד שמישהו מריץ שוב.",
+    more_eyebrow: "כדאי לדעת",
+    more_h2: "לפעמים הצעד הנכון הוא לא לשתף את הכלי.",
+    c1: "לשתף את המתכון במקום",
+    c1p: "אם הכלי בנוי סביב הנתונים וההרגלים שלך, לעמית עדיף לבנות אחד משלו. פקודת recipe כותבת למה הכלי נועד, את השלבים, מה הגרסה הראשונה פספסה, ופרומפט לסוכן שלו.",
+    c2: "סקיל לסוכן שלך",
+    c2p: "בריפו יש סקיל ל Claude Code ולסוכני קוד אחרים. הוא סורק, שואל אותך לכל היותר חמש שאלות, ממלא את הקובץ, סוגר את הפערים שמותר לו לסגור, ועוצר בנקודה שבה צריך אדם שני.",
+    c3: "גם לסוכן של העמית",
+    c3p: "סוכן שפוגש כלי עם handoff.json יודע איזו פקודה בטוחה, איזו כותבת, ושעליו להשתמש בהרשאות של המשתמש שלו.",
+    l1: "הסריקה סטטית. שמות שנבנים בזמן ריצה והרשאות שהמחשב מספק בעצמו לא נראים, והפלט אומר את זה.",
+    l2: "הזיהוי בנוי ל Node ול Python. בשפות אחרות הסריקה חלקית, והשערים האלה נשענים על המילה של הבעלים.",
+    l3: "רוב השערים נשענים על מה שהבעלים מצהיר. הכלי מראה אילו. הוא לא יכול לדעת אם ההצהרה נכונה.",
+    l4: "זו לא בדיקת אבטחה. כלי שנוגע במידע אישי או מפוקח צריך בדיקה כזאת, מאדם.",
+    in_eyebrow: "התקנה",
+    in_h2: "אין מה להתקין. Node 20 ושורה אחת.",
+    in1: "בתיקייה של הכלי שלך",
+    in1p: "כותב את handoff.json ואת HANDOFF.md, ואז מפרט מה חוסם. אפשר להריץ שוב בכל רגע עם check.",
+    in2: "כסקיל ל Claude Code",
+    in2p: "ואז אומרים לסוכן: prepare this tool for handoff.",
+    ft1: "vibe-handoff הוא קוד פתוח ברישיון MIT."
+  };
+
+  var STAGES = {
+    draft: { stamp: { en: "Draft", he: "טיוטה" }, owner: "unknown", rows: [
+      ["x", "✗", "hardcoded credential", "digest.js:5, value hidden"],
+      ["x", "✗", "path that exists only on one laptop", "digest.js:10"],
+      ["x", "✗", "no safe first run, no expected result"],
+      ["x", "✗", "no owner, nowhere to ask"],
+      ["x", "✗", "JIRA_TOKEN, SLACK_WEBHOOK_URL: no way to get them"],
+      ["x", "✗", "what it reads and posts: not stated"]
+    ] },
+    ready: { stamp: { en: "Ready to try", he: "מוכן לניסיון" }, owner: "Dana Levi", rows: [
+      ["v", "✓", "no secret looking values in the files"],
+      ["v", "✓", "every key the code reads is listed"],
+      ["d", "~", "where to get each key, without Dana's"],
+      ["d", "~", "what it reads, what it posts, how to undo"],
+      ["d", "~", "safe first run: node digest.js --sample", "expect: Standup digest for 3 tickets"],
+      ["x", "✗", "nobody besides the owner has run it"]
+    ] },
+    tried: { stamp: { en: "Tried by a teammate", he: "עמית ניסה" }, owner: "Dana Levi", rows: [
+      ["v", "✓", "no secret looking values in the files"],
+      ["v", "✓", "every key the code reads is listed"],
+      ["d", "~", "where to get each key, without Dana's"],
+      ["d", "~", "what it reads, what it posts, how to undo"],
+      ["v", "✓", "safe first run: node digest.js --sample", "got: Standup digest for 3 tickets"],
+      ["v", "✓", "Omar Haddad ran it, 2026-12-21", "needed the owner: no"]
+    ] }
+  };
+
+  var lang = "en";
+  var stage = "tried";
+  var original = {};
+  var nodes = document.querySelectorAll("[data-i]");
+  for (var i = 0; i < nodes.length; i++) {
+    var k = nodes[i].getAttribute("data-i");
+    if (!(k in original)) original[k] = nodes[i].innerHTML;
+  }
+
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+  function drawStage(animate) {
+    var s = STAGES[stage];
+    document.getElementById("slip-owner").textContent = s.owner;
+    document.getElementById("slip-rows").innerHTML = s.rows.map(function (r) {
+      return '<li class="' + r[0] + '"><i>' + r[1] + "</i><span>" + esc(r[2]) + (r[3] ? "<small>" + esc(r[3]) + "</small>" : "") + "</span></li>";
+    }).join("");
+    var st = document.getElementById("stamp");
+    st.setAttribute("data-s", stage);
+    st.textContent = s.stamp[lang];
+    st.style.letterSpacing = lang === "he" ? "0" : "";
+    if (animate) { st.classList.remove("thump"); void st.offsetWidth; st.classList.add("thump"); }
+    var btns = document.querySelectorAll("[data-stage]");
+    for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", String(btns[j].getAttribute("data-stage") === stage));
+  }
+
+  function setLang(next, remember) {
+    lang = next === "he" ? "he" : "en";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i");
+      nodes[i].innerHTML = lang === "he" && HE[k] ? HE[k] : original[k];
+    }
+    document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "en"));
+    document.getElementById("lang-he").setAttribute("aria-pressed", String(lang === "he"));
+    drawStage(false);
+    if (remember) { try { localStorage.setItem("vh-lang", lang); } catch (e) {} }
+  }
+
+  document.getElementById("lang-en").addEventListener("click", function () { setLang("en", true); });
+  document.getElementById("lang-he").addEventListener("click", function () { setLang("he", true); });
+  var stageBtns = document.querySelectorAll("[data-stage]");
+  for (var b = 0; b < stageBtns.length; b++) {
+    stageBtns[b].addEventListener("click", function () { stage = this.getAttribute("data-stage"); drawStage(true); });
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!btn) return;
+    var text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+    var done = function (ok) {
+      btn.textContent = ok ? (lang === "he" ? "הועתק" : "Copied") : (lang === "he" ? "סמנו והעתיקו" : "Select and copy");
+      setTimeout(function () { btn.textContent = lang === "he" ? HE.copy : original.copy; }, 1600);
+    };
+    try { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); } catch (err) { done(false); }
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem("vh-lang"); } catch (e) {}
+  var start = saved || DEFAULT_LANG || ((navigator.language || "").toLowerCase().indexOf("he") === 0 ? "he" : "en");
+  if (start === "he") setLang("he", false);
+})();
+</script>
+</body>
+</html>
