@@ -8,7 +8,7 @@
 
 **Not for:** People whose work is not tracked in the Ops Jira project. The digest will come out empty.
 
-**Where it stands:** supported, team tool, no run by a teammate recorded yet. Run `vibe-handoff check` for the current verdict.
+**Where it stands:** supported, team tool, last recorded run by a teammate: pass, Omar Haddad (example) on 2026-12-21. Run `vibe-handoff check` for the current verdict.
 
 ## Try it
 
@@ -66,7 +66,11 @@ Use your own credentials. Do not borrow the owner's.
 
 ## Runs recorded by other people
 
-Nobody has recorded a run yet. If you try it, record how it went, pass or fail:
+| Who | When | Commit | Machine | Result | How | Needed the owner | Got own access | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Omar Haddad (example) | 2026-12-21 | 3f64970fb5eb | linux 6.18.44-fc-v3140, node v22.24.0 | pass | ran the safe first run | no | yes | Example receipt, recorded when this demo was built. |
+
+Tried it yourself? Add your run, pass or fail:
 
 ```
 npx -y github:yontanbe/vibe-handoff receipt --by "Your Name" --run --needed-owner no
